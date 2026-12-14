@@ -1,0 +1,26 @@
+title: Relatório GM
+author: Gabriel Sanábio Mazzetti Affonso
+version: 1.0.0
+quarto-required: ">=1.4.0"
+contributes:
+  formats:
+    html:
+      lang: pt-BR
+      toc: true
+      toc-location: left
+      toc-title: "Sumário"
+      toc-depth: 2
+      title-block-banner: true
+      date-format: "D [de] MMMM [de] YYYY"
+      respect-user-color-scheme: true
+      theme:
+        light: [cosmo, gm.scss]
+        dark: [darkly, gm.scss]
+      embed-resources: true
+      code-fold: true
+      code-summary: "Exibir código"
+      code-copy: true
+      highlight-style: github
+      fig-align: center
+      css: fontes-gm.css
+      include-after-body: rodape-gm.html

@@ -1,0 +1,35 @@
+<footer class="gm-rodape" id="gm-rodape">
+  <span>© <span id="gm-ano"></span> Gabriel Mazzetti · Estatística · UFJF</span>
+  <span>
+    <a href="https://gabrielmazzetti.github.io/portfolio-estatistica/" target="_blank" rel="noopener">Portfólio ↗</a>
+    <a href="https://github.com/GabrielMazzetti" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://linkedin.com/in/gabriel-mazzetti-066a4125b" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </span>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Ano automático no rodapé
+  var ano = document.getElementById("gm-ano");
+  if (ano) ano.textContent = new Date().getFullYear();
+
+  // Leva o rodapé para o fim do conteúdo principal
+  var rodape = document.getElementById("gm-rodape");
+  var conteudo = document.getElementById("quarto-document-content");
+  if (rodape && conteudo) conteudo.appendChild(rodape);
+
+  // Ícone do GitHub, clicável, logo abaixo do sumário lateral
+  var toc = document.querySelector('nav[role="doc-toc"]');
+  if (toc) {
+    var gh = document.createElement("a");
+    gh.className = "gm-toc-github";
+    gh.href = "https://github.com/GabrielMazzetti";
+    gh.target = "_blank";
+    gh.rel = "noopener";
+    gh.title = "Meu perfil no GitHub";
+    gh.setAttribute("aria-label", "Perfil no GitHub");
+    gh.innerHTML = '<i class="bi bi-github"></i>';
+    toc.appendChild(gh);
+  }
+});
+</script>

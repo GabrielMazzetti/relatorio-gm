@@ -1,0 +1,481 @@
+/*-- scss:defaults --*/
+
+// Identidade visual — mesma paleta e tipografia do portfólio
+// https://gabrielmazzetti.github.io/portfolio-estatistica/
+// (as fontes vêm embutidas em fontes-gm.css, então funcionam offline)
+
+// Desliga as fontes do Google que os temas cosmo/darkly carregam por padrão
+$web-font-path: false;
+
+$font-family-sans-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+$font-family-monospace: 'IBM Plex Mono', Consolas, monospace;
+$headings-font-family: 'Barlow Condensed', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+$headings-font-weight: 900;
+$font-size-base: 1rem;
+$line-height-base: 1.62;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+/*-- scss:rules --*/
+
+// ---------------------------------------------------------
+// 1. Paleta (claro / escuro)
+// ---------------------------------------------------------
+:root,
+body.quarto-light {
+  --gm-navy: #172642;
+  --gm-navy-2: #223653;
+  --gm-cream: #f0eee4;
+  --gm-paper: #fbfaf5;
+  --gm-bg: #f0eee4;
+  --gm-surface: #fbfaf5;
+  --gm-ink: #172642;
+  --gm-muted: #5b6678;
+  --gm-line: rgba(23, 38, 66, .15);
+  --gm-line-strong: rgba(23, 38, 66, .30);
+  --gm-banner: #172642;
+  --gm-on-banner: #f0eee4;
+  --gm-on-banner-soft: #d8d8d0;
+  --gm-accent: #172642;
+}
+
+body.quarto-dark {
+  --gm-bg: #0f1a2e;
+  --gm-surface: #172642;
+  --gm-ink: #f0eee4;
+  --gm-muted: #aab3c2;
+  --gm-line: rgba(240, 238, 228, .14);
+  --gm-line-strong: rgba(240, 238, 228, .30);
+  --gm-banner: #223653;
+  --gm-on-banner: #f0eee4;
+  --gm-on-banner-soft: #d8d8d0;
+  --gm-accent: #f0eee4;
+}
+
+body {
+  --bs-body-bg: var(--gm-bg);
+  --bs-body-color: var(--gm-ink);
+  --bs-border-color: var(--gm-line);
+  --bs-link-color: var(--gm-ink);
+  --bs-link-hover-color: var(--gm-ink);
+  background: var(--gm-bg);
+  color: var(--gm-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--gm-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: var(--gm-navy);
+  color: var(--gm-cream);
+}
+
+// ---------------------------------------------------------
+// 2. Cabeçalho (faixa azul, como o hero do portfólio)
+// ---------------------------------------------------------
+.quarto-title-banner {
+  background: var(--gm-banner) !important;
+  color: var(--gm-on-banner) !important;
+  padding: clamp(2.2rem, 5vw, 3.8rem) 0 clamp(1.8rem, 4vw, 2.8rem) !important;
+  margin-bottom: 0 !important;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--gm-cream);
+}
+
+body.quarto-dark .quarto-title-banner {
+  border-bottom-color: #0f1a2e;
+}
+
+// Monograma "GM" (mesmo desenho do favicon do portfólio)
+.quarto-title-banner::after {
+  content: "GM";
+  position: absolute;
+  top: 1.4rem;
+  right: clamp(3.2rem, 5vw, 4.4rem);
+  width: 3.1rem;
+  height: 3.1rem;
+  display: grid;
+  place-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: -.02em;
+  color: var(--gm-navy);
+  background: var(--gm-cream);
+  border-radius: 9px;
+}
+
+// Linha de assinatura acima do título
+.quarto-title-banner .quarto-title::before {
+  content: "Gabriel Mazzetti  ·  Estatística · UFJF";
+  display: block;
+  white-space: pre;
+  font-family: $font-family-monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(240, 238, 228, .74);
+  margin-bottom: 1rem;
+}
+
+.quarto-title-banner .title {
+  font-family: $headings-font-family;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 6vw, 4.6rem) !important;
+  line-height: .92;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: var(--gm-on-banner) !important;
+  margin-bottom: .9rem;
+  max-width: 16ch;
+}
+
+.quarto-title-banner .subtitle {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.3;
+  color: var(--gm-on-banner-soft) !important;
+  margin-bottom: 1.2rem;
+  max-width: 40ch;
+}
+
+// Etiquetas (categories) no estilo das tags do portfólio
+.quarto-title-banner .quarto-categories {
+  margin-top: .4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.quarto-title-banner .quarto-category {
+  font-family: $font-family-monospace;
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gm-on-banner) !important;
+  background: transparent !important;
+  border: 1px solid rgba(240, 238, 228, .42) !important;
+  border-radius: 0 !important;
+  padding: .3rem .65rem !important;
+  opacity: 1 !important;
+}
+
+// Faixa de metadados (autor, data) como os "stats" do portfólio
+#title-block-header .quarto-title-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+  gap: 1px !important;
+  background: var(--gm-line);
+  border: 1px solid var(--gm-line);
+  border-top: 0;
+  margin-top: 0 !important;
+  margin-bottom: 2.4rem;
+}
+
+#title-block-header .quarto-title-meta > div {
+  background: var(--gm-surface);
+  padding: .9rem 1.1rem;
+}
+
+#title-block-header .quarto-title-meta-heading {
+  font-family: $font-family-monospace;
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gm-muted);
+  margin-bottom: .25rem;
+}
+
+#title-block-header .quarto-title-meta-contents,
+#title-block-header .quarto-title-meta-contents p {
+  font-family: $headings-font-family;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--gm-ink);
+  margin: 0;
+}
+
+// Botão de tema claro/escuro dentro da faixa azul
+.quarto-title-banner .quarto-color-scheme-toggle,
+.quarto-title-banner .quarto-color-scheme-toggle .bi::before {
+  color: var(--gm-on-banner) !important;
+}
+
+// ---------------------------------------------------------
+// 3. Títulos de seção (numerados, como os cards 01–05)
+// ---------------------------------------------------------
+#quarto-document-content {
+  counter-reset: gm-secao;
+}
+
+h1, h2, h3, h4 {
+  color: var(--gm-ink);
+}
+
+#quarto-document-content section.level1 > h1 {
+  counter-increment: gm-secao;
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  line-height: .95;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+  margin-top: 3.2rem;
+  margin-bottom: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--gm-line-strong);
+  border-bottom: 0;
+}
+
+#quarto-document-content > section.level1:first-of-type > h1 {
+  margin-top: 0;
+}
+
+#quarto-document-content section.level1 > h1::before {
+  content: counter(gm-secao, decimal-leading-zero) " /";
+  display: block;
+  font-family: $font-family-monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--gm-muted);
+  margin-bottom: .55rem;
+}
+
+#quarto-document-content section.level2 > h2 {
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  border-bottom: 0;
+  margin-top: 2.2rem;
+}
+
+#quarto-document-content h3 {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+// ---------------------------------------------------------
+// 4. Sumário lateral
+// ---------------------------------------------------------
+#TOC #toc-title,
+#quarto-margin-sidebar #toc-title,
+nav[role="doc-toc"] > h2 {
+  font-family: $font-family-monospace;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gm-muted);
+}
+
+nav[role="doc-toc"] ul a {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gm-ink) !important;
+  opacity: .62;
+  border-left: 2px solid transparent !important;
+}
+
+nav[role="doc-toc"] ul a:hover,
+nav[role="doc-toc"] ul a.active,
+body .sidebar nav[role="doc-toc"] ul > li > a.active,
+body .sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  opacity: 1;
+  color: var(--gm-ink) !important;
+  border-left: 2px solid var(--gm-accent) !important;
+}
+
+nav[role="doc-toc"] ul ul a {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+// Ícone do GitHub abaixo do sumário (inserido por rodape-gm.html)
+.gm-toc-github {
+  display: block;
+  text-align: center;
+  font-size: 2rem;
+  line-height: 1;
+  margin-top: 1.2rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--gm-line);
+  color: var(--gm-ink) !important;
+  text-decoration: none;
+  opacity: .8;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.gm-toc-github:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+// ---------------------------------------------------------
+// 5. Código e saídas
+// ---------------------------------------------------------
+details.code-fold > summary {
+  font-family: $font-family-monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gm-muted);
+}
+
+div.sourceCode,
+pre.sourceCode {
+  background: var(--gm-surface) !important;
+  border: 1px solid var(--gm-line) !important;
+  border-left: 3px solid var(--gm-accent) !important;
+  border-radius: 0 !important;
+}
+
+.cell-output pre,
+.cell-output-stdout pre {
+  background: transparent;
+  border: 1px dashed var(--gm-line-strong);
+  border-radius: 0;
+  padding: .8rem 1rem;
+  font-size: .82rem;
+  color: var(--gm-ink);
+}
+
+code {
+  color: var(--gm-ink);
+}
+
+p code:not(.sourceCode),
+li code:not(.sourceCode) {
+  background: var(--gm-surface);
+  border: 1px solid var(--gm-line);
+  padding: .05rem .3rem;
+  color: var(--gm-ink);
+}
+
+// ---------------------------------------------------------
+// 6. Tabelas
+// ---------------------------------------------------------
+#quarto-document-content table {
+  --bs-table-bg: var(--gm-surface);
+  --bs-table-striped-bg: transparent;
+  --bs-table-color: var(--gm-ink);
+  --bs-table-striped-color: var(--gm-ink);
+  border: 1px solid var(--gm-line);
+  font-variant-numeric: tabular-nums;
+  font-size: .86rem;
+  margin-bottom: 2rem;
+}
+
+#quarto-document-content table caption {
+  caption-side: top;
+  font-family: $font-family-monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gm-muted);
+  padding-bottom: .6rem;
+}
+
+#quarto-document-content table thead th {
+  background: var(--gm-navy) !important;
+  color: var(--gm-cream) !important;
+  font-family: $font-family-monospace;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  /*text-transform: uppercase;*/
+  border-bottom: 0 !important;
+  vertical-align: bottom;
+}
+
+body.quarto-dark #quarto-document-content table thead th {
+  background: #223653 !important;
+}
+
+#quarto-document-content table tbody tr {
+  border-color: var(--gm-line);
+}
+
+#quarto-document-content table tbody tr:hover > * {
+  background: var(--gm-bg) !important;
+}
+
+// ---------------------------------------------------------
+// 7. Blocos de destaque e citações
+// ---------------------------------------------------------
+blockquote {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.25rem;
+  border-left: 3px solid var(--gm-accent);
+  color: var(--gm-ink);
+  padding-left: 1.2rem;
+}
+
+.callout {
+  border-radius: 0 !important;
+  border-left-width: 4px !important;
+}
+
+hr {
+  border-color: var(--gm-line-strong);
+  opacity: 1;
+}
+
+// ---------------------------------------------------------
+// 8. Rodapé do documento
+// ---------------------------------------------------------
+.gm-rodape {
+  margin-top: 4rem;
+  padding: 1.4rem 0 2.4rem;
+  border-top: 1px solid var(--gm-line-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .8rem;
+  font-family: $font-family-monospace;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gm-muted);
+}
+
+.gm-rodape a {
+  color: var(--gm-ink);
+  text-decoration: none;
+  margin-left: 1.2rem;
+}
+
+.gm-rodape a:hover {
+  text-decoration: underline;
+}
+
+// Tabelas longas com rolagem: use #| classes: tabela-scroll no chunk
+.tabela-scroll .cell-output-display {
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.tabela-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
